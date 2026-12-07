@@ -14,7 +14,7 @@ ENV APP_COMMIT=$APP_COMMIT
 ENV APP_BUILD_TIME=$APP_BUILD_TIME
 RUN cd app && npm run build
 
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 COPY --from=build /src/app/dist /usr/share/nginx/html
 COPY docker/40-app-config.sh /docker-entrypoint.d/40-app-config.sh
 RUN chmod +x /docker-entrypoint.d/40-app-config.sh
